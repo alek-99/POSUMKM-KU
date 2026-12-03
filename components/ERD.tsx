@@ -33,18 +33,21 @@ interface RelationEdge {
 const TABLES: TableNode[] = [
   // Kolom kiri: Master & Sistem
   {
-    id: "user",
-    title: "user",
+    id: "users",
+    title: "users",
     group: "Master & Sistem",
     x: 40,
     y: 40,
     columns: [
-      { name: "id_user", type: "INTEGER", badges: ["PK"] },
+      { name: "id", type: "INTEGER", badges: ["PK"] },
       { name: "nama", type: "TEXT", badges: ["NN"] },
-      { name: "email", type: "TEXT", badges: ["NN", "UK"], note: "COLLATE NOCASE" },
+      { name: "email", type: "TEXT", badges: ["NN", "UK"] },
       { name: "password", type: "TEXT", badges: ["NN"] },
       { name: "role", type: "TEXT", badges: ["NN", "CHK"], note: "'owner' | 'staf'" },
-      { name: "status", type: "TEXT", badges: ["NN", "CHK"], note: "'aktif' | 'non-aktif'" },
+      { name: "status", type: "TEXT", badges: ["NN", "CHK"], note: "'aktif' | 'nonaktif'" },
+      { name: "no_hp", type: "TEXT" },
+      { name: "avatar_url", type: "TEXT" },
+      { name: "last_login_at", type: "TEXT" },
       { name: "created_at", type: "TEXT", badges: ["NN"] },
       { name: "updated_at", type: "TEXT", badges: ["NN"] },
     ],
@@ -267,18 +270,18 @@ const TABLES: TableNode[] = [
 ];
 
 const RELATIONS: RelationEdge[] = [
-  { id: "r1", fromTable: "shift_kasir", fromCol: "id_user", toTable: "user", toCol: "id_user", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
-  { id: "r2", fromTable: "transaksi", fromCol: "id_user", toTable: "user", toCol: "id_user", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
+  { id: "r1", fromTable: "shift_kasir", fromCol: "id_user", toTable: "users", toCol: "id", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
+  { id: "r2", fromTable: "transaksi", fromCol: "id_user", toTable: "users", toCol: "id", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r3", fromTable: "transaksi", fromCol: "id_shift", toTable: "shift_kasir", toCol: "id_shift", cardinality: "0..1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r4", fromTable: "detail_transaksi", fromCol: "id_transaksi", toTable: "transaksi", toCol: "id_transaksi", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r5", fromTable: "detail_transaksi", fromCol: "id_produk", toTable: "produk", toCol: "id_produk", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r6", fromTable: "pembayaran", fromCol: "id_transaksi", toTable: "transaksi", toCol: "id_transaksi", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r7", fromTable: "produk", fromCol: "id_kategori", toTable: "kategori_produk", toCol: "id_kategori", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
-  { id: "r8", fromTable: "pengeluaran", fromCol: "id_user", toTable: "user", toCol: "id_user", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
+  { id: "r8", fromTable: "pengeluaran", fromCol: "id_user", toTable: "users", toCol: "id", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r9", fromTable: "pengeluaran", fromCol: "id_kategori_pengeluaran", toTable: "kategori_pengeluaran", toCol: "id_kategori_pengeluaran", cardinality: "0..1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
   { id: "r10", fromTable: "riwayat_stok", fromCol: "id_produk", toTable: "produk", toCol: "id_produk", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
-  { id: "r11", fromTable: "riwayat_stok", fromCol: "id_user", toTable: "user", toCol: "id_user", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
-  { id: "r12", fromTable: "log_aktivitas", fromCol: "id_user", toTable: "user", toCol: "id_user", cardinality: "0..1:N", onDelete: "SET NULL", onUpdate: "CASCADE" },
+  { id: "r11", fromTable: "riwayat_stok", fromCol: "id_user", toTable: "users", toCol: "id", cardinality: "1:N", onDelete: "RESTRICT", onUpdate: "CASCADE" },
+  { id: "r12", fromTable: "log_aktivitas", fromCol: "id_user", toTable: "users", toCol: "id", cardinality: "0..1:N", onDelete: "SET NULL", onUpdate: "CASCADE" },
 ];
 
 const TABLE_WIDTH = 310;

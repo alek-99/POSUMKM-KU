@@ -1,16 +1,20 @@
 -- TABEL USER
-CREATE TABLE IF NOT EXISTS user (
-    id_user INTEGER PRIMARY KEY AUTOINCREMENT,
-    nama TEXT NOT NULL,
-    email TEXT NOT NULL COLLATE NOCASE UNIQUE,
-    password TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'staf'
-        CHECK (role IN ('owner', 'staf')),
-    status TEXT NOT NULL DEFAULT 'aktif'
-        CHECK (status IN ('aktif', 'non-aktif')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nama TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'staf' CHECK (role IN ('owner', 'staf')),
+  status TEXT NOT NULL DEFAULT 'aktif' CHECK (status IN ('aktif', 'nonaktif')),
+  no_hp TEXT,
+  avatar_url TEXT,
+  last_login_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Index untuk mempercepat pencarian saat login
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 -- TABEL KATEGORI PRODUK
 CREATE TABLE IF NOT EXISTS kategori_produk (
     id_kategori INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -62,7 +66,7 @@ CREATE TABLE IF NOT EXISTS shift_kasir (
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (id_user)
-        REFERENCES user(id_user)
+        REFERENCES users(id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
 
@@ -92,7 +96,7 @@ CREATE TABLE IF NOT EXISTS transaksi (
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (id_user)
-        REFERENCES user(id_user)
+        REFERENCES users(id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
 
@@ -177,7 +181,7 @@ CREATE TABLE IF NOT EXISTS pengeluaran (
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (id_user)
-        REFERENCES user(id_user)
+        REFERENCES users(id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
 
@@ -215,7 +219,7 @@ CREATE TABLE IF NOT EXISTS riwayat_stok (
         ON DELETE RESTRICT,
 
     FOREIGN KEY (id_user)
-        REFERENCES user(id_user)
+        REFERENCES users(id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
 
@@ -234,7 +238,7 @@ CREATE TABLE IF NOT EXISTS log_aktivitas (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (id_user)
-        REFERENCES user(id_user)
+        REFERENCES users(id)
         ON UPDATE CASCADE
         ON DELETE SET NULL
 );
@@ -344,7 +348,7 @@ BEGIN
     END;
 END;
 
-MENCEGAH PEMBAYARAN DITAMBAHKAN KE TRANSAKSI YANG DIBATALKAN
+-- MENCEGAH PEMBAYARAN DITAMBAHKAN KE TRANSAKSI YANG DIBATALKAN
 CREATE TRIGGER IF NOT EXISTS trg_pembayaran_valid
 BEFORE INSERT ON pembayaran
 BEGIN
